@@ -16,7 +16,7 @@ export function ScrollToTop() {
     <button
       type="button"
       onClick={onClick}
-      className={`fixed bottom-6 right-6 z-40 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition ${
+      className={`fixed bottom-6 right-6 z-40 rounded-full bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-slate-700 dark:bg-white dark:text-slate-900 ${
         visible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
       }`}
       aria-label="Back to top"

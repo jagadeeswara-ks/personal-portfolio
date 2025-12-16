@@ -1,101 +1,72 @@
-import { hero } from '../data/content'
-
-const proofPoints = ['Revenue accountability', 'Governance built-in', 'Velocity at scale']
+import { Link } from 'react-router-dom'
+import { personalInfo } from '../data/content'
 
 export function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden border-b border-slate-200/50 bg-gradient-to-b from-slate-50 via-white to-slate-100 px-4 pb-28 pt-28 dark:border-slate-800/60 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 sm:px-6 lg:px-8"
-    >
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(circle_at_top,rgba(109,40,217,0.25),transparent)] blur-3xl" />
-        <div className="absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/20 blur-[120px]" />
+    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 px-6 text-center text-white pt-20">
+
+      {/* Network Background Effect (simplified) */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
+        <svg className="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0,100 Q50,50 100,100" stroke="white" strokeWidth="0.5" fill="none" />
+          <path d="M0,80 Q50,30 100,80" stroke="white" strokeWidth="0.5" fill="none" />
+          <path d="M0,60 Q50,10 100,60" stroke="white" strokeWidth="0.5" fill="none" />
+          {/* Add random nodes */}
+          <circle cx="20" cy="80" r="0.5" fill="white" />
+          <circle cx="80" cy="80" r="0.5" fill="white" />
+          <circle cx="50" cy="50" r="0.5" fill="white" />
+        </svg>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[1.2fr_minmax(320px,0.9fr)] lg:items-center">
-        <div className="space-y-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-5 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.4em] text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
-            {hero.role}
-          </div>
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <h1 className="font-display text-4xl leading-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
-                {hero.name}
-              </h1>
-              <p className="max-w-3xl text-lg text-slate-600 dark:text-slate-300 sm:text-xl">
-                {hero.tagline}
-              </p>
-            </div>
-            <p className="max-w-2xl text-base text-slate-500 dark:text-slate-300 sm:text-lg">
-              {hero.intro}
-            </p>
-            <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.4em] text-slate-400">
-              {proofPoints.map((point) => (
-                <span
-                  key={point}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-4 py-2 text-[0.65rem] font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900/70"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  {point}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={hero.primaryAction.href}
-              className="inline-flex items-center gap-3 rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-primary dark:bg-primary"
-            >
-              {hero.primaryAction.label}
-              <span aria-hidden>↗</span>
-            </a>
-            <a
-              href={hero.secondaryAction.href}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300/70 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary dark:border-slate-700 dark:text-slate-200"
-            >
-              {hero.secondaryAction.label}
-            </a>
-          </div>
-          <div className="flex flex-wrap items-center gap-5 text-sm text-slate-500 dark:text-slate-400">
-            {hero.social.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                className="inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-2 font-medium transition hover:border-primary/40 hover:text-primary"
-              >
-                <span className="text-base">•</span>
-                {social.label}
-              </a>
-            ))}
-          </div>
+      <div className="relative z-10 max-w-4xl animate-fade-in-up">
+        <div className="mb-6 flex items-center justify-center gap-3">
+             <div className="h-10 w-10 rounded-full bg-indigo-500/20 flex items-center justify-center backdrop-blur-sm">
+                <span className="font-bold text-indigo-300">AI</span>
+             </div>
+             <span className="font-semibold text-indigo-200 uppercase tracking-widest text-sm">{personalInfo.name}</span>
         </div>
 
-        <div className="flex w-full flex-col gap-5 rounded-[32px] border border-slate-200 bg-white/80 p-6 shadow-2xl backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
-          <div className="flex items-center justify-between text-xs uppercase tracking-[0.4em] text-slate-500">
-            <span>Delivery metrics</span>
-            <span className="text-primary">Quarterly cut</span>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {hero.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50 p-4 text-slate-900 shadow-sm dark:border-slate-700/60 dark:from-slate-900 dark:to-slate-950 dark:text-slate-100"
-              >
-                <div className="font-display text-3xl">{stat.value}</div>
-                <div className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
-                  {stat.label}
-                </div>
-                {stat.detail && (
-                  <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{stat.detail}</p>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="rounded-2xl border border-dashed border-primary/50 bg-primary/5 p-5 text-sm text-slate-600 dark:border-primary/40 dark:bg-primary/10 dark:text-slate-200">
-            I partner with product leaders to ship user-loved AI features, and with platform teams to keep them observable, scalable, and safe.
-          </div>
+        <h1 className="mb-6 font-display text-5xl font-bold leading-tight tracking-tight sm:text-7xl">
+          Building the future <br/>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-purple-300">
+             with Artificial Intelligence
+          </span>
+        </h1>
+
+        <p className="mx-auto mb-10 max-w-2xl text-lg text-slate-300 sm:text-xl leading-relaxed">
+          {personalInfo.subtagline}
+        </p>
+
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <Link
+            to="/projects"
+            className="rounded-full bg-white/10 px-8 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:scale-105 border border-white/20"
+          >
+            Explore Projects
+          </Link>
+          <Link
+            to="/blog"
+            className="rounded-full bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all hover:bg-indigo-500 hover:scale-105"
+          >
+            Read the Blog
+          </Link>
         </div>
+      </div>
+
+      {/* Bottom Social Links */}
+      <div className="absolute bottom-10 flex gap-6">
+        <a href={personalInfo.social.github} className="flex flex-col items-center gap-2 group">
+            <div className="p-3 rounded-full border border-white/10 bg-white/5 group-hover:bg-white/10 transition">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </div>
+            <span className="text-xs uppercase tracking-wider text-slate-400">Github</span>
+        </a>
+        <a href={personalInfo.social.linkedin} className="flex flex-col items-center gap-2 group">
+             <div className="p-3 rounded-full border border-white/10 bg-white/5 group-hover:bg-white/10 transition">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </div>
+             <span className="text-xs uppercase tracking-wider text-slate-400">Linkedin</span>
+        </a>
       </div>
     </section>
   )

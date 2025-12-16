@@ -5,28 +5,28 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter Tight"', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['Inter', 'system-ui', 'sans-serif'], // Added display font
       },
       colors: {
-        primary: {
-          DEFAULT: '#6d28d9',
-          foreground: '#f3f4ff',
-        },
-        surface: {
-          DEFAULT: '#0f172a',
-          foreground: '#f8fafc',
-          muted: '#94a3b8',
-        },
-      },
-      boxShadow: {
-        glow: '0 0 52px rgba(109, 40, 217, 0.35)',
+        cream: '#fdfbf7',
+        'accent-yellow': '#FDE047',
+        'deep-blue': '#1e293b',
+        'brand-blue': '#4f46e5',
+        'brand-purple': '#7c3aed',
       },
       backgroundImage: {
-        'grid-light':
-          'radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.08) 1px, transparent 0)',
-        'grid-dark':
-          'radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.12) 1px, transparent 0)',
+        'hero-gradient': 'linear-gradient(135deg, #1e293b 0%, #312e81 100%)',
+      },
+      animation: {
+        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+      },
+      keyframes: {
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
     },
   },
